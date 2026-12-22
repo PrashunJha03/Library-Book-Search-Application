@@ -1,198 +1,187 @@
-# Library-Book-Search-Application
+📚 Library Book Search Application
+Problem Statement 2
+Project Overview
 
-Problem Statement 2 – Library Book Search Application
-Scenario:
-Develop a web application for a library where registered users can log in, search for books and view book details.
-Requirements
-1. Login Page
-• Create a login page using HTML.
-• Accept username and password.
-• Validate login credentials against the User table using JDBC.
+The Library Book Search Application is a Java-based web application developed to manage and search library books. Registered users can securely log in, search for books using Book ID, Book Title, or Author Name, and view detailed information about the available books.
+
+The application uses JDBC to connect with a MySQL database and HTTP Session Management to ensure that only authenticated users can access protected pages.
+
+🚀 Technologies Used
+Frontend: HTML, JSP
+Backend: Java, Servlet
+Database: MySQL
+Database Connectivity: JDBC
+Server: Apache Tomcat 9
+Build Tool: Maven
+IDE: Eclipse / IntelliJ IDEA
+✨ Features
+1. User Login
+Login page developed using HTML.
+Accepts username and password.
+Validates user credentials against the MySQL User table using JDBC.
+Displays an appropriate message for invalid credentials.
 2. Session Management
-• Create an HTTP session after successful login.
-• Store the username in the session.
-• Allow only authenticated users to access the book search and book details pages.
-• Prevent direct access to protected pages without a valid session.
-• Implement logout using session invalidation.
+Creates an HTTP session after successful login.
+Stores the username in the session.
+Restricts unauthorized users from accessing protected pages.
+Prevents direct access to book search and book details pages without authentication.
+Implements logout using session invalidation.
 3. Book Search
-Provide a search page where users can search for books using:
-• Book ID
-• Book Title
-• Author Name
-Use JDBC PreparedStatement to retrieve matching records from the database.
-4. Display Book Details
-Display the following information:
-• Book ID
-• Book Title
-• Author Name
-• Publisher
-• Category
-• Price
-• Available Copies
+
+Users can search for books using:
+
+Book ID
+Book Title
+Author Name
+
+Uses JDBC PreparedStatement to retrieve matching book records from the database.
+
+4. Book Details
+
+Displays the following information:
+
+Book ID
+Book Title
+Author Name
+Publisher
+Category
+Price
+Available Copies
 5. Logout
-• Provide a logout link or button.
-• Invalidate the existing session.
-• Redirect the user to the login page.
-Database Tables
-Table 1: User
-Column
-Data Type
-user_id
-INT
-username
-VARCHAR(50)
-password
-VARCHAR(50)
-Table 2: Book
-Column
-Data Type
-book_id
-INT
-book_title
-VARCHAR(100)
-author_name
-VARCHAR(100)
-publisher
-VARCHAR(100)
-category
-VARCHAR(50)
-price
-DOUBLE
-available_copies
-INT
-Project Tree Structure – Library Book Search Application
+Provides a logout link or button.
+Invalidates the existing HTTP session.
+Redirects the user to the login page.
+📂 Project Structure
+
 Project Name: LibraryBookSearch
-Technology: HTML, JSP, Servlet, JDBC, MySQL, Session Management
+
+text
 LibraryBookSearch
 │
 ├── src/main/java
-│     │
-│     └── com/cdac
-│     │
-│     ├── DBConnection.java
-│     │
-│     ├── LoginServlet.java
-│     │
-│     ├── BookSearchServlet.java
-│     │
-│     └── LogoutServlet.java
+│   │
+│   └── com/cdac
+│       │
+│       ├── DBConnection.java
+│       │
+│       ├── LoginServlet.java
+│       │
+│       ├── BookSearchServlet.java
+│       │
+│       └── LogoutServlet.java
 │
 ├── src/main/webapp
-│     │
-│     ├── index.html
-│     │
-│     ├── search.jsp
-│     │
-│     ├── bookDetails.jsp
-│     │
-│     └── WEB-INF
-│     │
-│     └── web.xml
+│   │
+│   ├── index.html
+│   │
+│   ├── search.jsp
+│   │
+│   ├── bookDetails.jsp
+│   │
+│   └── WEB-INF
+│       │
+│       └── web.xml
 │
 └── pom.xml
 
+🗄️ Database Configuration
 
-2. pom.xml
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-https://maven.apache.org/xsd/maven-4.0.0.xsd">
-<modelVersion>4.0.0</modelVersion>
-<groupId>com.cdac</groupId>
-<artifactId>LabExam_Part1</artifactId>
-<version>1.0</version>
-<packaging>war</packaging>
-<properties>
-<maven.compiler.source>17</maven.compiler.source>
-<maven.compiler.target>17</maven.compiler.target>
-<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-</properties>
-<dependencies>
-<!-- Servlet API -->
-<dependency>
-<groupId>javax.servlet</groupId>
-<artifactId>javax.servlet-api</artifactId>
-<version>4.0.1</version>
-<scope>provided</scope>
-</dependency>
-<!-- JSP API -->
-<dependency>
-<groupId>javax.servlet.jsp</groupId>
-<artifactId>javax.servlet.jsp-api</artifactId>
-<version>2.3.3</version>
-<scope>provided</scope>
-</dependency>
-<!-- MySQL JDBC Driver -->
-<dependency>
-<groupId>com.mysql</groupId>
-<artifactId>mysql-connector-j</artifactId>
-<version>8.4.0</version>
-</dependency>
-</dependencies>
-<build>
-<finalName>LabExam_Part1</finalName>
-<plugins>
-<plugin>
-<groupId>org.apache.maven.plugins</groupId>
-<artifactId>maven-compiler-plugin</artifactId>
-<version>3.13.0</version>
-</plugin>
-<plugin>
-<groupId>org.apache.maven.plugins</groupId>
-<artifactId>maven-war-plugin</artifactId>
-<version>3.4.0</version>
-</plugin>
-</plugins>
-</build>
-</project>
+Database Name: productdb
 
+Table 1: User
 
-3. web.xml
-Location:
-src/main/webapp/WEB-INF/web.xml
-<?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
-xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
-http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
-version="4.0">
-<display-name>LabExam_Part1</display-name>
-<!-- Welcome Page -->
-<welcome-file-list>
-<welcome-file>index.html</welcome-file>
-</welcome-file-list>
-<!-- Login Servlet -->
-<servlet>
-<servlet-name>LoginServlet</servlet-name>
-<servlet-class>com.cdac.LoginServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-<servlet-name>LoginServlet</servlet-name>
-<url-pattern>/login</url-pattern>
-</servlet-mapping>
-<!-- Search Servlet -->
-<servlet>
-<servlet-name>SearchServlet</servlet-name>
-<servlet-class>com.cdac.SearchServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-<servlet-name>SearchServlet</servlet-name>
-<url-pattern>/search</url-pattern>
-</servlet-mapping>
-<!-- Logout Servlet -->
-<servlet>
-<servlet-name>LogoutServlet</servlet-name>
-<servlet-class>com.cdac.LogoutServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-<servlet-name>LogoutServlet</servlet-name>
-<url-pattern>/logout</url-pattern>
-</servlet-mapping>
-<!-- Session Timeout: 5 Minutes -->
-<session-config>
-<session-timeout>5</session-timeout>
-</session-config>
-</web-app>
-JDBC connection
+Stores registered user login credentials.
+
+Column Name	Data Type
+user_id	INT
+username	VARCHAR(50)
+password	VARCHAR(50)
+Table 2: Book
+
+Stores library book information.
+
+Column Name	Data Type
+book_id	INT
+book_title	VARCHAR(100)
+author_name	VARCHAR(100)
+publisher	VARCHAR(100)
+category	VARCHAR(50)
+price	DOUBLE
+available_copies	INT
+⚙️ Database Connection
+
+The application uses JDBC to establish a connection with the MySQL database.
+
+java
 Class.forName("com.mysql.cj.jdbc.Driver");
-con = DriverManager.getConnection("jdbc:mysql://localhost:3306/productdb", "root","root");
+
+con = DriverManager.getConnection(
+    "jdbc:mysql://localhost:3306/productdb",
+    "root",
+    "root"
+);
+
+
+Note: Update the database username, password, and database name according to your local MySQL configuration.
+
+📦 Maven Dependencies
+
+The project uses Maven for dependency management.
+
+Important dependencies included in pom.xml:
+
+javax.servlet-api – Servlet API
+javax.servlet.jsp-api – JSP API
+mysql-connector-j – MySQL JDBC Driver
+maven-compiler-plugin – Java compilation
+maven-war-plugin – WAR packaging
+
+Java Version: 17
+
+Packaging: WAR
+
+🛠️ Installation and Execution
+Clone the repository:
+bash
+git clone <your-repository-url>
+
+Open the project in Eclipse or IntelliJ IDEA.
+Configure the MySQL database and create the required User and Book tables.
+Update the JDBC connection details in DBConnection.java.
+Build the project using Maven:
+bash
+mvn clean package
+
+Deploy the generated WAR file to Apache Tomcat 9.
+Start the Tomcat server.
+Open the application in your browser:
+text
+http://localhost:8080/LabExam_Part1/
+
+🔐 Session Configuration
+
+The application configures a session timeout of 5 minutes in web.xml.
+
+xml
+<session-config>
+    <session-timeout>5</session-timeout>
+</session-config>
+
+
+Users must log in again after their session expires.
+
+🎯 Learning Objectives
+
+This project demonstrates practical implementation of:
+
+Java Servlets and JSP.
+JDBC database connectivity.
+MySQL database operations.
+HTML form handling.
+HTTP session management.
+User authentication and authorization.
+PreparedStatement for database queries.
+Maven-based Java web application development.
+Deployment using Apache Tomcat.
+
+Developed as part of a Java Web Application Development Lab Exercise.
